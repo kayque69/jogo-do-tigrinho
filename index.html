@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caça-Níquel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #282c34;
+            color: #fff;
+        }
+
+        .slot-machine {
+            display: flex;
+            justify-content: center;
+            margin: 50px;
+        }
+
+        .slot {
+            width: 100px;
+            height: 100px;
+            border: 2px solid #fff;
+            margin: 0 10px;
+            font-size: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #333;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        .button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 32px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 5px;
+        }
+
+        .button:disabled {
+            background-color: #ccc;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Caça-Níquel</h1>
+
+    <div class="slot-machine">
+        <div class="slot" id="slot1">🍒</div>
+        <div class="slot" id="slot2">🍒</div>
+        <div class="slot" id="slot3">🍒</div>
+    </div>
+
+    <div class="buttons">
+        <button class="button" id="spinButton" onclick="spin()">Girou!</button>
+    </div>
+
+    <div class="result" id="result">Aguardando...</div>
+
+    <script>
+        // Lista de símbolos
+        const symbols = ['🍒', '🍋', '🍊', '🍉', '⭐'];
+
+        // Função para girar as roletas
+        function spin() {
+            // Desabilitar o botão enquanto gira
+            document.getElementById('spinButton').disabled = true;
+
+            // Gerar aleatoriamente um símbolo para cada roleta
+            let slot1 = symbols[Math.floor(Math.random() * symbols.length)];
+            let slot2 = symbols[Math.floor(Math.random() * symbols.length)];
+            let slot3 = symbols[Math.floor(Math.random() * symbols.length)];
+
+            // Atualizar os símbolos nas roletas
+            document.getElementById('slot1').textContent = slot1;
+            document.getElementById('slot2').textContent = slot2;
+            document.getElementById('slot3').textContent = slot3;
+
+            // Checar se ganhou
+            setTimeout(() => {
+                if (slot1 === slot2 && slot2 === slot3) {
+                    document.getElementById('result').textContent = 'Você ganhou! 🎉';
+                } else {
+                    document.getElementById('result').textContent = 'Tente novamente... 😞';
+                }
+
+                // Reabilitar o botão
+                document.getElementById('spinButton').disabled = false;
+            }, 1000); // Esperar 1 segundo antes de mostrar o resultado
+        }
+    </script>
+
+</body>
+</html>
